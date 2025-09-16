@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Website — आपका वेबपेज</title>
+  <meta name="description" content="Simple responsive single-file website created for you." />
+  <style>
+    /* Simple modern responsive styles */
+    :root{ --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #091426 100%);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#041124;font-weight:700}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a:hover{color:#fff;background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#00121a;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .buttons{display:flex;gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:30px 0}
+    .feature h3{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf6ff}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    button[type=submit]{padding:12px;border-radius:10px;border:0;background:var(--accent);color:#00121a;font-weight:700}
+
+    /* Footer */
+    footer{padding:26px 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      nav{display:none}
+      .mobile-nav-btn{display:block}
+    }
+
+    /* mobile nav button */
+    .mobile-nav-btn{display:none;background:transparent;border:0;color:#fff;font-size:18px}
+    .mobile-menu{display:none;padding:12px 0}
+    .mobile-menu a{display:block;padding:8px 0;color:var(--muted);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">S</div>
+        <div>
+          <div style="font-weight:700">Sameer Website</div>
+          <div style="font-size:12px;color:var(--muted)">Aapka simple, fast website</div>
+        </div>
+      </div>
+
+      <div>
+        <button class="mobile-nav-btn" id="mobileBtn">☰</button>
+        <nav id="nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#" class="cta">Get Started</a>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <h1>Namaste! Aapka naya website taiyaar hai.</h1>
+          <p>Yeh ek responsive single-file template hai — asaan se customize karne layak. Aap iska content, images, aur rang badal sakte hain.</p>
+          <div class="buttons">
+            <a class="cta" href="#contact">Contact Karo</a>
+            <a class="card" href="#services">Hamari Services</a>
+          </div>
+
+          <div class="features" style="margin-top:18px">
+            <div class="feature card">
+              <h3>Fast</h3>
+              <p>Lightweight code — tezi se load hota hai.</p>
+            </div>
+            <div class="feature card">
+              <h3>Responsive</h3>
+              <p>Mobile aur desktop dono pe accha dikhega.</p>
+            </div>
+            <div class="feature card">
+              <h3>Customizable</h3>
+              <p>Seedha HTML edit karke changes kar lo.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Quick info</h3>
+          <p style="color:var(--muted)">Agar aap chaho main isko customize karke aapke business ka naam, rang, aur images laga dunga. Form bhar ke message bhejne se main reply kar dunga.</p>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>Offline preview: index.html open karo</li>
+            <li>Hosting: GitHub Pages / Netlify</li>
+            <li>Contact: niche form</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="about" style="margin-top:6px">
+        <div class="card" style="padding:22px">
+          <h2>About</h2>
+          <p style="color:var(--muted)">Yeh template chhota aur professional hai. Aap isme features jod sakte hain — blog, portfolio, ya online shop. Code simple aur well-commented hai.</p>
+        </div>
+      </section>
+
+      <section id="services" style="margin-top:18px">
+        <h2>Services</h2>
+        <div class="features">
+          <div class="feature card">
+            <h3>Web Design</h3>
+            <p>Modern design jo user-friendly ho.</p>
+          </div>
+          <div class="feature card">
+            <h3>SEO</h3>
+            <p>Search engines ke liye basic optimization.</p>
+          </div>
+          <div class="feature card">
+            <h3>Support</h3>
+            <p>Customization aur maintenance.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <div class="card" style="padding:22px">
+          <h2>Contact</h2>
+          <p style="color:var(--muted)">Niche form bhar ke message bhejo — yeh form sirf frontend demo hai (server nahi laga). Agar chaho main backend connect kar dunga.</p>
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" id="name" placeholder="Aapka naam" required />
+            <input type="email" id="email" placeholder="Aapka email" required />
+            <textarea id="message" rows="5" placeholder="Aapka message"></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+          <div id="msg" style="margin-top:10px;color:var(--muted)"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="container">
+        <div style="max-width:800px;margin:0 auto;color:var(--muted)">© <span id="year"></span> Sameer Website • Simple single-file template • Made with ♥</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactive JS: mobile menu + form demo + year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn && mobileBtn.addEventListener('click', ()=>{
+      mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const out = document.getElementById('msg');
+      out.textContent = `Thanks ${name || 'friend'}! Message received (demo).`; 
+      // For real sending: connect to API or use Formspree / Netlify forms
+      e.target.reset();
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+  </script>
+</body>
+</html>
